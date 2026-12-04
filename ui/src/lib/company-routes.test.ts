@@ -116,6 +116,13 @@ describe("company routes", () => {
     expect(toCompanyRelativePath("/PAP/tools/runtime")).toBe("/tools/runtime");
   });
 
+  it("treats /today as a board route, not the company prefix TODAY (AIW-1570)", () => {
+    expect(isBoardPathWithoutPrefix("/today")).toBe(true);
+    expect(extractCompanyPrefixFromPath("/today")).toBeNull();
+    expect(applyCompanyPrefix("/today", "AIW")).toBe("/AIW/today");
+    expect(extractCompanyPrefixFromPath("/AIW/today")).toBe("AIW");
+  });
+
   it("recognizes Decisions without retaining the legacy attention route", () => {
     expect(isBoardPathWithoutPrefix("/decisions")).toBe(true);
     expect(extractCompanyPrefixFromPath("/decisions")).toBeNull();
